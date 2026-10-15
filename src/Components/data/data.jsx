@@ -191,7 +191,7 @@ export const dataPortfolioFilter = {
       image:
         "https://i.ibb.co/Kjdp3NZc/inflaci-n.png",
       urlGithub: "https://github.com/Misael-GC/Inflacion-mx.github.io",
-      urlDemo: "https://misael-gc.github.io/Inflacion-mx.github.io/",
+      urlDemo: "https://inflacion-mexico.netlify.app/",
       descripcion:
         "Métodos de arrays, funciones, condicionales, algoritmos, conexión de HTML con JavaScript",
       date: " Jun 2022",
