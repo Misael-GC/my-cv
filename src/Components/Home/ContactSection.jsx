@@ -1,19 +1,59 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Section from "../shared/Section";
-import { FaWhatsapp, FaEnvelope, FaUser } from "react-icons/fa";
+import { FaWhatsapp, FaEnvelope, FaUser, FaClock, FaCheckCircle } from "react-icons/fa";
+
+// Límites de seguridad para inputs
+const LIMITS = {
+  NAME_MIN: 2,
+  NAME_MAX: 60,
+  EMAIL_MAX: 100,
+  MESSAGE_MIN: 10,
+  MESSAGE_MAX: 1000,
+  COOLDOWN_SECONDS: 30,
+};
+
+// Regex de seguridad (resistente a ReDoS)
+const REGEX = {
+  // Solo letras, tildes, espacios, puntos y guiones
+  NAME: /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s'.-]+$/,
+  // Validación de email robusta
+  EMAIL: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+};
+
+// Sanitización básica: remover tags HTML y caracteres de control
+const sanitizeText = (str) => {
+  if (typeof str !== "string") return "";
+  return str
+    .replace(/<[^>]*>?/gm, "") // Eliminar etiquetas HTML/scripts (<script>, <iframe>, etc.)
+    .replace(/[\u0000-\u001F\u007F-\u009F]/g, "") // Eliminar caracteres de control ASCII
+    .trim();
+};
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    message: ""
+    message: "",
+    honeypot: "", // Campo trampa invisible para bots
   });
   const [errors, setErrors] = useState({});
+  const [cooldown, setCooldown] = useState(0);
+  const [submittedSuccess, setSubmittedSuccess] = useState(false);
+
+  // Manejador del temporizador de enfriamiento (cooldown) anti-flood
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = setInterval(() => {
+      setCooldown((prev) => prev - 1);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [cooldown]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    // Limpiar error al escribir
+    
+    // Limpiar error dinámicamente si existía
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: "" }));
     }
@@ -21,30 +61,85 @@ const ContactSection = () => {
 
   const validate = () => {
     const newErrors = {};
-    if (!formData.name.trim()) newErrors.name = "El nombre es obligatorio.";
-    if (!formData.email.trim()) {
-      newErrors.email = "El correo electrónico es obligatorio.";
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = "El correo no es válido.";
+    const cleanName = formData.name.trim();
+    const cleanEmail = formData.email.trim();
+    const cleanMessage = formData.message.trim();
+
+    // 1. Detección de bot por Honeypot
+    if (formData.honeypot) {
+      // Si el campo invisible tiene valor, es un bot rellenando campos automáticamente
+      return { bot: true };
     }
-    if (!formData.message.trim()) newErrors.message = "El mensaje es obligatorio.";
+
+    // 2. Validación de Nombre
+    if (!cleanName) {
+      newErrors.name = "El nombre es obligatorio.";
+    } else if (cleanName.length < LIMITS.NAME_MIN) {
+      newErrors.name = `El nombre debe tener al menos ${LIMITS.NAME_MIN} caracteres.`;
+    } else if (cleanName.length > LIMITS.NAME_MAX) {
+      newErrors.name = `El nombre no puede superar los ${LIMITS.NAME_MAX} caracteres.`;
+    } else if (!REGEX.NAME.test(cleanName)) {
+      newErrors.name = "El nombre solo puede contener letras y espacios.";
+    }
+
+    // 3. Validación de Correo
+    if (!cleanEmail) {
+      newErrors.email = "El correo electrónico es obligatorio.";
+    } else if (cleanEmail.length > LIMITS.EMAIL_MAX) {
+      newErrors.email = `El correo no puede exceder ${LIMITS.EMAIL_MAX} caracteres.`;
+    } else if (!REGEX.EMAIL.test(cleanEmail)) {
+      newErrors.email = "Por favor, introduce un correo electrónico válido.";
+    }
+
+    // 4. Validación de Mensaje
+    if (!cleanMessage) {
+      newErrors.message = "El mensaje es obligatorio.";
+    } else if (cleanMessage.length < LIMITS.MESSAGE_MIN) {
+      newErrors.message = `El mensaje debe contener al menos ${LIMITS.MESSAGE_MIN} caracteres.`;
+    } else if (cleanMessage.length > LIMITS.MESSAGE_MAX) {
+      newErrors.message = `El mensaje no puede exceder ${LIMITS.MESSAGE_MAX} caracteres.`;
+    }
+
     return newErrors;
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // Prevención de spam/flooding
+    if (cooldown > 0) {
+      return;
+    }
+
     const validationErrors = validate();
+
+    // Silenciar silenciosamente a bots si activaron el honeypot
+    if (validationErrors.bot) {
+      console.warn("Intento de envío de bot bloqueado por Honeypot.");
+      return;
+    }
+
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
 
-    // Compilar el mensaje de WhatsApp
-    const messageText = `Hola Misael, me contacto contigo desde tu portafolio web:\n\n👤 *Nombre:* ${formData.name}\n✉️ *Correo:* ${formData.email}\n💬 *Mensaje:* ${formData.message}`;
+    // Sanitización antes de generar el mensaje
+    const sanitizedName = sanitizeText(formData.name).slice(0, LIMITS.NAME_MAX);
+    const sanitizedEmail = sanitizeText(formData.email).slice(0, LIMITS.EMAIL_MAX);
+    const sanitizedMessage = sanitizeText(formData.message).slice(0, LIMITS.MESSAGE_MAX);
+
+    // Compilar el mensaje de WhatsApp limpio
+    const messageText = `Hola Misael, me contacto contigo desde tu portafolio web:\n\n👤 *Nombre:* ${sanitizedName}\n✉️ *Correo:* ${sanitizedEmail}\n💬 *Mensaje:* ${sanitizedMessage}`;
     
-    // Abrir WhatsApp en una nueva pestaña
+    // Abrir WhatsApp con codificación segura
     const whatsappUrl = `https://wa.me/522213061486?text=${encodeURIComponent(messageText)}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+    // Activar cooldown anti-spam y feedback
+    setCooldown(LIMITS.COOLDOWN_SECONDS);
+    setSubmittedSuccess(true);
+    setTimeout(() => setSubmittedSuccess(false), 5000);
   };
 
   return (
@@ -102,11 +197,31 @@ const ContactSection = () => {
           </div>
 
           {/* Form Side */}
-          <form onSubmit={handleSubmit} className="md:col-span-3 space-y-5">
+          <form onSubmit={handleSubmit} className="md:col-span-3 space-y-5" noValidate>
+            {/* Campo Honeypot invisible para engañar y frenar bots (Anti-Spam) */}
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="website_url">No llenar si eres humano</label>
+              <input
+                type="text"
+                id="website_url"
+                name="honeypot"
+                value={formData.honeypot}
+                onChange={handleChange}
+                tabIndex="-1"
+                autoComplete="off"
+              />
+            </div>
+
+            {/* Campo Nombre */}
             <div>
-              <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-                Nombre Completo
-              </label>
+              <div className="flex justify-between items-center mb-2">
+                <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Nombre Completo
+                </label>
+                <span className="text-[10px] text-slate-400">
+                  {formData.name.length}/{LIMITS.NAME_MAX}
+                </span>
+              </div>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
                   <FaUser className="w-3.5 h-3.5" />
@@ -117,6 +232,8 @@ const ContactSection = () => {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
+                  maxLength={LIMITS.NAME_MAX}
+                  autoComplete="name"
                   placeholder="Ej. Juan Pérez"
                   className={`w-full pl-9 pr-4 py-3 bg-slate-50 dark:bg-slate-950/50 border ${
                     errors.name ? "border-red-500" : "border-slate-200 dark:border-white/10"
@@ -126,10 +243,16 @@ const ContactSection = () => {
               {errors.name && <p className="text-red-500 text-xs mt-1.5 font-medium">{errors.name}</p>}
             </div>
 
+            {/* Campo Email */}
             <div>
-              <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-                Correo Electrónico
-              </label>
+              <div className="flex justify-between items-center mb-2">
+                <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Correo Electrónico
+                </label>
+                <span className="text-[10px] text-slate-400">
+                  {formData.email.length}/{LIMITS.EMAIL_MAX}
+                </span>
+              </div>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
                   <FaEnvelope className="w-3.5 h-3.5" />
@@ -140,6 +263,8 @@ const ContactSection = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
+                  maxLength={LIMITS.EMAIL_MAX}
+                  autoComplete="email"
                   placeholder="tu@correo.com"
                   className={`w-full pl-9 pr-4 py-3 bg-slate-50 dark:bg-slate-950/50 border ${
                     errors.email ? "border-red-500" : "border-slate-200 dark:border-white/10"
@@ -149,15 +274,22 @@ const ContactSection = () => {
               {errors.email && <p className="text-red-500 text-xs mt-1.5 font-medium">{errors.email}</p>}
             </div>
 
+            {/* Campo Mensaje */}
             <div>
-              <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-                Mensaje
-              </label>
+              <div className="flex justify-between items-center mb-2">
+                <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Mensaje
+                </label>
+                <span className={`text-[10px] ${formData.message.length >= LIMITS.MESSAGE_MAX ? "text-amber-500 font-bold" : "text-slate-400"}`}>
+                  {formData.message.length}/{LIMITS.MESSAGE_MAX}
+                </span>
+              </div>
               <textarea
                 id="message"
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
+                maxLength={LIMITS.MESSAGE_MAX}
                 placeholder="Hola Misael, me gustaría hablar contigo sobre..."
                 rows="4"
                 className={`w-full px-4 py-3 bg-slate-50 dark:bg-slate-950/50 border ${
@@ -167,11 +299,33 @@ const ContactSection = () => {
               {errors.message && <p className="text-red-500 text-xs mt-1.5 font-medium">{errors.message}</p>}
             </div>
 
+            {/* Feedback de envío */}
+            {submittedSuccess && (
+              <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-medium">
+                <FaCheckCircle className="text-sm shrink-0" />
+                <span>¡Mensaje preparado! Se ha abierto la conversación en WhatsApp.</span>
+              </div>
+            )}
+
+            {/* Botón de envío con Cooldown Anti-Spam */}
             <button
               type="submit"
-              className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-cyan-600/10 hover:shadow-cyan-600/20 transition-all duration-300 flex items-center justify-center gap-2 text-sm uppercase tracking-wider"
+              disabled={cooldown > 0}
+              className={`w-full py-3 px-6 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-sm uppercase tracking-wider shadow-lg ${
+                cooldown > 0
+                  ? "bg-slate-400/50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed shadow-none"
+                  : "bg-cyan-600 hover:bg-cyan-500 text-white shadow-cyan-600/10 hover:shadow-cyan-600/20 active:scale-[0.99]"
+              }`}
             >
-              <FaWhatsapp className="text-lg" /> Enviar a WhatsApp
+              {cooldown > 0 ? (
+                <>
+                  <FaClock className="text-base animate-pulse" /> Espera {cooldown}s para reenviar
+                </>
+              ) : (
+                <>
+                  <FaWhatsapp className="text-lg" /> Enviar a WhatsApp
+                </>
+              )}
             </button>
           </form>
         </div>
@@ -181,3 +335,4 @@ const ContactSection = () => {
 };
 
 export default ContactSection;
+
