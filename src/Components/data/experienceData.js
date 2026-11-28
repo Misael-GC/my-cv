@@ -1,6 +1,20 @@
 export const experienceData = [
   {
     id: 1,
+    company: "JAES | Remolques Automotrices S.A. de C.V",
+    position: "Desarrollador Full Stack",
+    roles: ["Desarrollo Full Stack", "Diseño de Base de datos", "Deployment"],
+    period: "Actualidad",
+    description: "Desarrollo de software a las necesidades de la empresa.",
+    technologies: ["React", "Django", "Postgrest"],
+    achievements: [
+      "Levantamiento de requerimientos",
+      "Desarrollo de módulos",
+      "Mejora continua de habilidades técnicas"
+    ]
+  },
+  {
+    id: 2,
     company: "Freelance / Proyectos Personales",
     position: "Desarrollador Independiente",
     roles: ["Desarrollo Full Stack", "Diseño de Base de datos", "Deployment"],
@@ -10,11 +24,11 @@ export const experienceData = [
     achievements: [
       "3+ proyectos completados exitosamente",
       "Clientes satisfechos con retroalimentación positiva",
-      "Mejora continua de habilidades técnicas"
+      "Mejora continua de habilidades técnicas y blandas"
     ]
   },
   {
-    id: 2,
+    id: 3,
     company: "Servicios e Insumos Prosman",
     position: "Desarrollador Full Stack",
     roles: ["Backend Developer", "Team Collaboration"],
@@ -30,7 +44,7 @@ export const experienceData = [
     ]
   },
   {
-    id: 3,
+    id: 4,
     company: "Xube Soluciones Tecnológicas",
     position: "Desarrollador Jr.",
     roles: ["Desarrollo de software", "Soporte técnico"],

@@ -33,7 +33,7 @@ const HeroSection = () => (
             sequence={[
               "Desarrollo Full Stack",
               2000,
-              "Backend (PHP, Python, Laravel)",
+              "Backend (PHP, Python, Node.js)",
               2000,
               "Frontend (React & Tailwind)",
               2000,
