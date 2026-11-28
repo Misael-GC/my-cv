@@ -25,6 +25,7 @@ const sanitizeText = (str) => {
   if (typeof str !== "string") return "";
   return str
     .replace(/<[^>]*>?/gm, "") // Eliminar etiquetas HTML/scripts (<script>, <iframe>, etc.)
+    // eslint-disable-next-line no-control-regex
     .replace(/[\u0000-\u001F\u007F-\u009F]/g, "") // Eliminar caracteres de control ASCII
     .trim();
 };

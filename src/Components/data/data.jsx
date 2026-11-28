@@ -7,18 +7,23 @@
   FaGit,
   FaGithub,
   FaTerminal,
-  FaNpm,
   FaBootstrap,
-  FaFileExcel,
   FaLinux,
   FaPhp,
   FaDocker,
   FaLaravel,
 } from "react-icons/fa";
-import { SiTailwindcss, SiMysql, SiDjango } from "react-icons/si";
+import {
+  SiTailwindcss,
+  SiMysql,
+  SiDjango,
+  SiOpenai,
+  SiGooglegemini,
+} from "react-icons/si";
 import { TbDatabase } from "react-icons/tb";
 import { BiLogoPostgresql } from "react-icons/bi";
 import { TbBrandCloudflare } from "react-icons/tb";
+// import { title } from "framer-motion/client";
 
 export const skillsData = [
   {
@@ -44,39 +49,44 @@ export const skillsData = [
       { name: "Python", icon: <FaPython size={25} color="#f6d144" /> },
       { name: "Laravel", icon: <FaLaravel size={25} color="#c1231f" /> },
       // { name: "ExpressJS", icon: <SiExpress size={25} /> },
-      { name: "MySQL", icon: <SiMysql size={35} color="#1a839b" /> },
-      { name: "SQL", icon: <TbDatabase size={35} color="#c1231f" /> },
       // { name: "MongoDB", icon: <SiMongodb size={25} /> },
       // { name: "Nginx", icon: <SiNginx size={25} /> },
       { name: "Django", icon: <SiDjango size={25} color="#0c4b33" /> },
     ],
   },
   {
-    category: "Aprendiendo",
+    category: "Base de datos",
+    skills: [
+      {
+        name: "Postgrest",
+        icon: <BiLogoPostgresql size={35} color="#2e5e8b" />,
+      },
+      { name: "MySQL", icon: <SiMysql size={35} color="#1a839b" /> },
+      { name: "SQL", icon: <TbDatabase size={35} color="#c1231f" /> },
+
+    ],
+  },
+  {
+    category: "Dev Ops",
     skills: [
       //   { name: "NodeJS", icon: <FaNodeJs size={25} color='#58a846'/> },
       //   { name: "Golang", icon: <FaGolang size={30} color='#00ffff'/> },
+      { name: "Terminal", icon: <FaTerminal size={25} /> },
       { name: "Docker", icon: <FaDocker size={25} /> },
       {
         name: "Cloudflare",
         icon: <TbBrandCloudflare size={25} color="#ff6633" />,
       },
-      {
-        name: "Postgrest",
-        icon: <BiLogoPostgresql size={35} color="#2e5e8b" />,
-      },
+      { name: "Git", icon: <FaGit size={25} color="#e84d31" /> },
+      { name: "GitHub", icon: <FaGithub size={25} /> },
+      { name: "Linux", icon: <FaLinux size={30} /> },
     ],
   },
   {
-    category: "Herramientas",
+    category: "Otras herramientas",
     skills: [
-      { name: "Git", icon: <FaGit size={25} color="#e84d31" /> },
-      { name: "GitHub", icon: <FaGithub size={25} /> },
-      { name: "Terminal", icon: <FaTerminal size={25} /> },
-      { name: "npm", icon: <FaNpm size={25} color="#cb0000" /> },
-      { name: "Linux", icon: <FaLinux size={30} /> },
-      { name: "Excel", icon: <FaFileExcel size={25} color="#1d6a3f" /> },
-      // { name: "WordPress", icon: <FaWordpress size={25} /> }
+      { name: "ChatGPT", icon: <SiOpenai size={25} color="#10a37f" /> },
+      { name: "Antigravity", icon: <SiGooglegemini size={25} color="#8E75FF" /> },
     ],
   },
 ];
@@ -122,6 +132,13 @@ export const dataAboutPage = [
       "Despliegue y desarrollo de aplicaciones web con Docker, PHP, MySQL, JavaScript, React, Bootstrap, TailwindCSS",
     date_inicio: "Nov 2025",
   },
+  {
+    id: 5,
+    title: "Desarrollo Full Stack",
+    subtitle: "Jaes",
+    description: "Desarrollo Frontend, Backend y bases de datos y análisis de requerimientos",
+    date_inicio: ""
+  }
 ];
 
 export const dataPortfolio = [
