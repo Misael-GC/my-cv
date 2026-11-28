@@ -1,8 +1,9 @@
+import { useTranslation } from 'react-i18next';
 import { experienceData } from '../data/experienceData';
 import { FaBriefcase, FaCheckCircle } from 'react-icons/fa';
 import PropTypes from 'prop-types';
 
-const ExperienceCard = ({ company, position, roles, period, description, technologies, achievements }) => (
+const ExperienceCard = ({ company, position, roles, period, description, technologies, achievements, achievementsLabel }) => (
   <div className="relative py-8 pl-8 sm:pl-32 group">
     {/* Timeline line */}
     <div className="absolute left-2 sm:left-[6.5rem] h-full w-px bg-gradient-to-b from-cyan-500 via-slate-350 dark:via-slate-800 to-transparent -translate-x-1/2 group-last:hidden" />
@@ -64,7 +65,7 @@ const ExperienceCard = ({ company, position, roles, period, description, technol
       {/* Achievements */}
       {achievements && achievements.length > 0 && (
         <div className="border-t border-slate-150 dark:border-white/5 pt-4 mt-4">
-          <p className="text-slate-900 dark:text-slate-300 font-bold text-xs uppercase tracking-wider mb-2.5">Logros destacados:</p>
+          <p className="text-slate-900 dark:text-slate-300 font-bold text-xs uppercase tracking-wider mb-2.5">{achievementsLabel}</p>
           <ul className="space-y-2">
             {achievements.map((achievement, index) => (
               <li key={index} className="flex items-start gap-2.5 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
@@ -86,16 +87,22 @@ ExperienceCard.propTypes = {
   period: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
   technologies: PropTypes.arrayOf(PropTypes.string).isRequired,
-  achievements: PropTypes.arrayOf(PropTypes.string).isRequired
+  achievements: PropTypes.arrayOf(PropTypes.string).isRequired,
+  achievementsLabel: PropTypes.string.isRequired
 };
 
 const EnhancedTimeLine = () => {
+  const { t } = useTranslation();
+  const translatedItems = t("experience.items", { returnObjects: true });
+  const items = Array.isArray(translatedItems) ? translatedItems : experienceData;
+  const achievementsLabel = t("experience.achievementsLabel");
+
   return (
     <div className="flex flex-col justify-center">
       <div className="w-full max-w-4xl mx-auto py-6">
         <div className="-my-6">
-          {experienceData.map((exp) => (
-            <ExperienceCard key={exp.id} {...exp} />
+          {items.map((exp) => (
+            <ExperienceCard key={exp.id} {...exp} achievementsLabel={achievementsLabel} />
           ))}
         </div>
       </div>

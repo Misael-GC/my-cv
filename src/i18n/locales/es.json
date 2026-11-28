@@ -1,0 +1,300 @@
+{
+  "seo": {
+    "title": "Inicio",
+    "description": "Desarrollador Full Stack especializado en React, Laravel, PHP, Docker y tecnologías web modernas. Explora mi portafolio de proyectos y experiencia profesional.",
+    "keywords": "desarrollador web, full stack developer, react, laravel, php, javascript, docker, mysql, tailwind css, desarrollo web méxico"
+  },
+  "nav": {
+    "home": "Inicio",
+    "experience": "Experiencia",
+    "education": "Educación",
+    "skills": "Habilidades",
+    "portfolio": "Portafolio",
+    "contact": "Contacto",
+    "toggleTheme": "Alternar tema",
+    "toggleLanguage": "Cambiar idioma a inglés",
+    "linkedinAria": "Visita mi LinkedIn",
+    "twitterAria": "Visita mi Twitter",
+    "githubAria": "Visita mi GitHub"
+  },
+  "footer": {
+    "home": "Inicio",
+    "experience": "Experiencia",
+    "education": "Formación",
+    "tech": "Tecnologías",
+    "portfolio": "Portafolio",
+    "contact": "Contacto",
+    "blog": "Blog"
+  },
+  "hero": {
+    "badge": "Bienvenido a mi espacio digital",
+    "greeting": "Hola, soy",
+    "description": "Desarrollador Full Stack enfocado en construir experiencias web innovadoras, interfaces intuitivas y arquitecturas robustas usando tecnologías modernas.",
+    "specialtiesLabel": "Especialidades",
+    "specialties": [
+      "Desarrollo Full Stack",
+      "Backend (PHP, Python, Node.js)",
+      "Frontend (React & Tailwind)",
+      "DevOps & Containers (Docker)"
+    ],
+    "downloadCv": "Descargar CV",
+    "contactCta": "Contáctame"
+  },
+  "experience": {
+    "title": "💼 Experiencia Laboral",
+    "subtitle": "Mi trayectoria profesional desarrollando soluciones tecnológicas",
+    "achievementsLabel": "Logros destacados:",
+    "items": [
+      {
+        "id": 1,
+        "company": "JAES | Remolques Automotrices S.A. de C.V",
+        "position": "Desarrollador Full Stack",
+        "roles": ["Desarrollo Full Stack", "Diseño de Base de datos", "Deployment"],
+        "period": "Actualidad",
+        "description": "Desarrollo de software a las necesidades de la empresa.",
+        "technologies": ["React", "Django", "PostgreSQL"],
+        "achievements": [
+          "Levantamiento de requerimientos",
+          "Desarrollo de módulos",
+          "Mejora continua de habilidades técnicas"
+        ]
+      },
+      {
+        "id": 2,
+        "company": "Freelance / Proyectos Personales",
+        "position": "Desarrollador Independiente",
+        "roles": ["Desarrollo Full Stack", "Diseño de Base de datos", "Deployment"],
+        "period": "Actualidad",
+        "description": "Desarrollo de proyectos web para clientes y aprendizaje autodidacta.",
+        "technologies": ["HTML", "CSS", "JavaScript", "PHP", "React", "Python", "Laravel", "MySQL", "Docker", "Cloudflare"],
+        "achievements": [
+          "3+ proyectos completados exitosamente",
+          "Clientes satisfechos con retroalimentación positiva",
+          "Mejora continua de habilidades técnicas y blandas"
+        ]
+      },
+      {
+        "id": 3,
+        "company": "Servicios e Insumos Prosman",
+        "position": "Desarrollador Full Stack",
+        "roles": ["Backend Developer", "Team Collaboration"],
+        "period": "Agosto 2024 - Noviembre 2025",
+        "description": "Desarrollo de aplicaciones web",
+        "technologies": ["PHP", "Laravel", "MySQL", "Windows Server", "JavaScript", "HTML", "CSS"],
+        "achievements": [
+          "Levantamiento de requerimientos y análisis de sistemas",
+          "Planeación y desarrollo de nuevas funcionalidades",
+          "Optimización de consultas SQL para mejorar el rendimiento",
+          "Organización de sesiones de capacitación para el equipo sobre nuevas tecnologías",
+          "Organización de juntas de seguimiento con clientes para asegurar la satisfacción y el cumplimiento de los requisitos"
+        ]
+      },
+      {
+        "id": 4,
+        "company": "Xube Soluciones Tecnológicas",
+        "position": "Desarrollador Jr.",
+        "roles": ["Desarrollo de software", "Soporte técnico"],
+        "period": "Noviembre 2023 - Abril 2024",
+        "description": "Desarrollo de interfaces de usuario, soporte técnico.",
+        "technologies": ["Visual Fox Pro", "Redes", "Soporte TI", "Desarrollo de Software", "SQL Server"],
+        "achievements": [
+          "Diseño completo de la interfaz de usuario",
+          "Implementación de mejoras en el sistema de gestión interna",
+          "Testeo y depuración de aplicaciones",
+          "Redes y mantenimiento de sistemas informáticos"
+        ]
+      }
+    ]
+  },
+  "education": {
+    "title": "🎓 Formación Académica",
+    "subtitle": "Mi trayectoria educativa y aprendizaje autodidacta continuo",
+    "items": [
+      {
+        "id": 1,
+        "title": "Ingeniería en Finanzas",
+        "institution": "Universidad Politécnica de Puebla",
+        "period": "2017 - 2021",
+        "description": "Python, Excel con macros, administración, contabilidad, análisis de datos"
+      },
+      {
+        "id": 2,
+        "title": "Desarrollo de software",
+        "institution": "IEU Universidad",
+        "period": "2023 - 2026",
+        "description": "Desarrollo web y móvil"
+      },
+      {
+        "id": 3,
+        "title": "Cursos y Certificaciones",
+        "institution": "Udemy, Platzi y freeCodeCamp",
+        "period": "2020 - Presente",
+        "description": "HTML, CSS, JS, PHP, Laravel, React, Docker, Linux, Arquitectura de Software"
+      },
+      {
+        "id": 4,
+        "title": "Aprendizaje Autodidacta",
+        "institution": "Documentación oficial y proyectos personales",
+        "period": "Continuo",
+        "description": "Práctica constante con nuevas tecnologías y frameworks"
+      }
+    ]
+  },
+  "tech": {
+    "title": "Tecnologías",
+    "description": "En mi viaje por el mundo del desarrollo de software, he adquirido habilidades en una variedad de tecnologías frontend como HTML, CSS, ReactJS y Tailwind, y backend como Django, PHP, Laravel, MySQL, SQL, Docker y Cloudflare. Además, continúo aprendiendo nuevas herramientas para mantenerme actualizado en el campo.",
+    "loading": "Cargando habilidades...",
+    "showMore": "Ver todas las tecnologías",
+    "showLess": "Ver menos",
+    "categories": {
+      "Frontend": "Frontend",
+      "Backend": "Backend",
+      "Base de datos": "Base de datos",
+      "Dev Ops": "DevOps",
+      "Otras herramientas": "Otras herramientas"
+    }
+  },
+  "softSkills": {
+    "title": "🤝 Habilidades Blandas",
+    "subtitle": "Más allá del código: competencias interpersonales clave",
+    "items": [
+      {
+        "id": 1,
+        "title": "Trabajo en Equipo",
+        "description": "Colaboración efectiva con equipos multidisciplinarios y desarrollo ágil"
+      },
+      {
+        "id": 2,
+        "title": "Comunicación",
+        "description": "Capacidad para explicar conceptos técnicos de forma clara y efectiva"
+      },
+      {
+        "id": 3,
+        "title": "Resolución de Problemas",
+        "description": "Pensamiento analítico y creativo para encontrar soluciones eficientes"
+      },
+      {
+        "id": 4,
+        "title": "Gestión del Tiempo",
+        "description": "Organización y cumplimiento de deadlines bajo metodologías ágiles"
+      },
+      {
+        "id": 5,
+        "title": "Adaptabilidad",
+        "description": "Aprendizaje rápido de nuevas tecnologías y adaptación al cambio"
+      },
+      {
+        "id": 6,
+        "title": "Proactividad",
+        "description": "Iniciativa para mejorar procesos y proponer soluciones innovadoras"
+      }
+    ]
+  },
+  "portfolio": {
+    "title": "Portafolio",
+    "intro": "En mi aprendizaje he desarrollado diferentes proyectos donde he mejorado mis habilidades en los distintos lenguajes, aplicando mis conocimientos en el desarrollo de aplicaciones web y aplicaciones móviles.",
+    "basicDesc": "- Básico: proyectos de maquetación con HTML, CSS y JavaScript",
+    "intermediateDesc": "- Intermedio: proyectos donde implemento librerías como Tailwind, Bootstrap y React",
+    "advancedDesc": "- Avanzado: proyectos donde implemento librerías Frontend y Backend",
+    "filters": {
+      "todos": "Todos",
+      "básico": "Básicos",
+      "intermedio": "Intermedios",
+      "avanzado": "Avanzados"
+    },
+    "viewDetails": "Ver Detalles",
+    "github": "GitHub",
+    "liveDemo": "Demo Live",
+    "closeModal": "Cerrar modal",
+    "projectDescription": "Descripción del Proyecto",
+    "githubCode": "Código en GitHub",
+    "viewLiveDemo": "Ver Demo en Vivo",
+    "projects": {
+      "1": {
+        "title": "Inflación México",
+        "descripcion": "Métodos de arrays, funciones, condicionales, algoritmos, conexión de HTML con JavaScript",
+        "date": "Jun 2022"
+      },
+      "2": {
+        "title": "Clon Batatabit",
+        "descripcion": "Reutilizar estilos de CSS, auditoría con Lighthouse, aplicar media queries para adaptar vistas de dispositivos móviles",
+        "date": "May 2022"
+      },
+      "3": {
+        "title": "Super Mario",
+        "descripcion": "Videojuego construido con HTML, CSS, JavaScript y Phaser.js",
+        "date": "Feb 2026"
+      },
+      "4": {
+        "title": "Pokedex",
+        "descripcion": "Llamado a una API de Pokémon, Bootstrap y manipulación del DOM",
+        "date": "Ago 2022"
+      },
+      "6": {
+        "title": "ToDos V1",
+        "descripcion": "Creación de componentes, manejo del estado con React Hooks y eventos para la interacción con los usuarios",
+        "date": "Jul 2022"
+      },
+      "7": {
+        "title": "ToDos V2",
+        "descripcion": "Creación de componentes, comunicar componentes, eventos en React, estados, local storage, custom hooks, loading skeletons, useContext, portals",
+        "date": "Oct 2023"
+      },
+      "8": {
+        "title": "MarketTracker",
+        "descripcion": "Seguimiento de acciones en la bolsa de valores, utilizando React y consumo de una API de finanzas para obtener datos en tiempo real",
+        "date": "Mayo 2026"
+      },
+      "10": {
+        "title": "ERP Demo",
+        "descripcion": "CRUD con React del lado del cliente, consumo de API RESTful con Python (Django) del lado del servidor, base de datos SQLite",
+        "date": "Enero 2026"
+      },
+      "11": {
+        "title": "FileHub",
+        "descripcion": "Plataforma web de datos de la bolsa de valores en tiempo real, con gráficos interactivos, utilizando PHP, Python y MySQL",
+        "date": "Junio 2026"
+      },
+      "12": {
+        "title": "En construcción",
+        "descripcion": "........",
+        "date": "#"
+      }
+    }
+  },
+  "contact": {
+    "title": "📨 Hablemos",
+    "subtitle": "¿Tienes un proyecto en mente o alguna propuesta? Completa el formulario para enviarme un mensaje directo a WhatsApp.",
+    "infoTitle": "Información de Contacto",
+    "infoDesc": "Puedes rellenar el formulario a la derecha o contactarme directamente a través de mi correo o número de WhatsApp.",
+    "emailLabel": "Email",
+    "whatsappLabel": "WhatsApp",
+    "location": "Puebla, México. Disponible para trabajo remoto.",
+    "honeypotLabel": "No llenar si eres humano",
+    "nameLabel": "Nombre Completo",
+    "namePlaceholder": "Ej. Juan Pérez",
+    "emailFieldLabel": "Correo Electrónico",
+    "emailPlaceholder": "tu@correo.com",
+    "messageLabel": "Mensaje",
+    "messagePlaceholder": "Hola Misael, me gustaría hablar contigo sobre...",
+    "successMsg": "¡Mensaje preparado! Se ha abierto la conversación en WhatsApp.",
+    "waitMsg": "Espera {{seconds}}s para reenviar",
+    "sendBtn": "Enviar a WhatsApp",
+    "whatsappGreeting": "Hola Misael, me contacto contigo desde tu portafolio web:",
+    "whatsappName": "Nombre",
+    "whatsappEmail": "Correo",
+    "whatsappMessage": "Mensaje",
+    "errors": {
+      "nameRequired": "El nombre es obligatorio.",
+      "nameMin": "El nombre debe tener al menos {{min}} caracteres.",
+      "nameMax": "El nombre no puede superar los {{max}} caracteres.",
+      "nameInvalid": "El nombre solo puede contener letras y espacios.",
+      "emailRequired": "El correo electrónico es obligatorio.",
+      "emailMax": "El correo no puede exceder {{max}} caracteres.",
+      "emailInvalid": "Por favor, introduce un correo electrónico válido.",
+      "messageRequired": "El mensaje es obligatorio.",
+      "messageMin": "El mensaje debe contener al menos {{min}} caracteres.",
+      "messageMax": "El mensaje no puede exceder {{max}} caracteres."
+    }
+  }
+}

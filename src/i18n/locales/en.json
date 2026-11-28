@@ -1,0 +1,300 @@
+{
+  "seo": {
+    "title": "Home",
+    "description": "Full Stack Developer specialized in React, Laravel, PHP, Docker, and modern web technologies. Explore my project portfolio and professional experience.",
+    "keywords": "web developer, full stack developer, react, laravel, php, javascript, docker, mysql, tailwind css, software developer mexico"
+  },
+  "nav": {
+    "home": "Home",
+    "experience": "Experience",
+    "education": "Education",
+    "skills": "Skills",
+    "portfolio": "Portfolio",
+    "contact": "Contact",
+    "toggleTheme": "Toggle theme",
+    "toggleLanguage": "Switch language to Spanish",
+    "linkedinAria": "Visit my LinkedIn",
+    "twitterAria": "Visit my Twitter",
+    "githubAria": "Visit my GitHub"
+  },
+  "footer": {
+    "home": "Home",
+    "experience": "Experience",
+    "education": "Education",
+    "tech": "Technologies",
+    "portfolio": "Portfolio",
+    "contact": "Contact",
+    "blog": "Blog"
+  },
+  "hero": {
+    "badge": "Welcome to my digital space",
+    "greeting": "Hi, I'm",
+    "description": "Full Stack Developer focused on building innovative web experiences, intuitive interfaces, and robust architectures using modern technologies.",
+    "specialtiesLabel": "Specialties",
+    "specialties": [
+      "Full Stack Development",
+      "Backend (PHP, Python, Node.js)",
+      "Frontend (React & Tailwind)",
+      "DevOps & Containers (Docker)"
+    ],
+    "downloadCv": "Download CV",
+    "contactCta": "Contact Me"
+  },
+  "experience": {
+    "title": "💼 Work Experience",
+    "subtitle": "My professional journey building technological solutions",
+    "achievementsLabel": "Key achievements:",
+    "items": [
+      {
+        "id": 1,
+        "company": "JAES | Remolques Automotrices S.A. de C.V",
+        "position": "Full Stack Developer",
+        "roles": ["Full Stack Development", "Database Design", "Deployment"],
+        "period": "Present",
+        "description": "Custom software development tailored to company needs.",
+        "technologies": ["React", "Django", "PostgreSQL"],
+        "achievements": [
+          "Requirements gathering",
+          "Module development",
+          "Continuous improvement of technical skills"
+        ]
+      },
+      {
+        "id": 2,
+        "company": "Freelance / Personal Projects",
+        "position": "Independent Developer",
+        "roles": ["Full Stack Development", "Database Design", "Deployment"],
+        "period": "Present",
+        "description": "Web project development for clients and continuous self-directed learning.",
+        "technologies": ["HTML", "CSS", "JavaScript", "PHP", "React", "Python", "Laravel", "MySQL", "Docker", "Cloudflare"],
+        "achievements": [
+          "3+ successfully completed projects",
+          "Satisfied clients with positive feedback",
+          "Continuous improvement of technical and soft skills"
+        ]
+      },
+      {
+        "id": 3,
+        "company": "Servicios e Insumos Prosman",
+        "position": "Full Stack Developer",
+        "roles": ["Backend Developer", "Team Collaboration"],
+        "period": "August 2024 - November 2025",
+        "description": "Web application development",
+        "technologies": ["PHP", "Laravel", "MySQL", "Windows Server", "JavaScript", "HTML", "CSS"],
+        "achievements": [
+          "Requirements gathering and systems analysis",
+          "Planning and development of new features",
+          "SQL query optimization to improve performance",
+          "Organized team training sessions on new technologies",
+          "Led client follow-up meetings to ensure satisfaction and requirement compliance"
+        ]
+      },
+      {
+        "id": 4,
+        "company": "Xube Soluciones Tecnológicas",
+        "position": "Junior Developer",
+        "roles": ["Software Development", "IT Support"],
+        "period": "November 2023 - April 2024",
+        "description": "User interface development and technical support.",
+        "technologies": ["Visual Fox Pro", "Networking", "IT Support", "Software Development", "SQL Server"],
+        "achievements": [
+          "Complete user interface design",
+          "Implemented improvements in the internal management system",
+          "Application testing and debugging",
+          "Networking and IT systems maintenance"
+        ]
+      }
+    ]
+  },
+  "education": {
+    "title": "🎓 Academic Background",
+    "subtitle": "My educational background and continuous self-taught learning",
+    "items": [
+      {
+        "id": 1,
+        "title": "Financial Engineering",
+        "institution": "Universidad Politécnica de Puebla",
+        "period": "2017 - 2021",
+        "description": "Python, Excel with macros, administration, accounting, data analysis"
+      },
+      {
+        "id": 2,
+        "title": "Software Development",
+        "institution": "IEU University",
+        "period": "2023 - 2026",
+        "description": "Web and mobile development"
+      },
+      {
+        "id": 3,
+        "title": "Courses & Certifications",
+        "institution": "Udemy, Platzi & freeCodeCamp",
+        "period": "2020 - Present",
+        "description": "HTML, CSS, JS, PHP, Laravel, React, Docker, Linux, Software Architecture"
+      },
+      {
+        "id": 4,
+        "title": "Self-Taught Learning",
+        "institution": "Official documentation and personal projects",
+        "period": "Ongoing",
+        "description": "Continuous hands-on practice with new technologies and frameworks"
+      }
+    ]
+  },
+  "tech": {
+    "title": "Technologies",
+    "description": "Throughout my journey in software development, I have gained skills across frontend technologies like HTML, CSS, ReactJS, and Tailwind, as well as backend tools like Django, PHP, Laravel, MySQL, SQL, Docker, and Cloudflare. I continue learning new tools to stay up to date in the field.",
+    "loading": "Loading skills...",
+    "showMore": "View all technologies",
+    "showLess": "Show less",
+    "categories": {
+      "Frontend": "Frontend",
+      "Backend": "Backend",
+      "Base de datos": "Databases",
+      "Dev Ops": "DevOps",
+      "Otras herramientas": "Other Tools"
+    }
+  },
+  "softSkills": {
+    "title": "🤝 Soft Skills",
+    "subtitle": "Beyond the code: key interpersonal competencies",
+    "items": [
+      {
+        "id": 1,
+        "title": "Teamwork",
+        "description": "Effective collaboration with multidisciplinary teams and agile development"
+      },
+      {
+        "id": 2,
+        "title": "Communication",
+        "description": "Ability to explain technical concepts clearly and effectively"
+      },
+      {
+        "id": 3,
+        "title": "Problem Solving",
+        "description": "Analytical and creative thinking to find efficient solutions"
+      },
+      {
+        "id": 4,
+        "title": "Time Management",
+        "description": "Organization and meeting deadlines under agile methodologies"
+      },
+      {
+        "id": 5,
+        "title": "Adaptability",
+        "description": "Fast learning of new technologies and adapting smoothly to change"
+      },
+      {
+        "id": 6,
+        "title": "Proactivity",
+        "description": "Initiative to improve processes and propose innovative solutions"
+      }
+    ]
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "intro": "Throughout my learning journey, I have built various projects to sharpen my skills across different languages, applying my knowledge to web and mobile application development.",
+    "basicDesc": "- Basic: layout projects with HTML, CSS, and JavaScript",
+    "intermediateDesc": "- Intermediate: projects using libraries such as Tailwind, Bootstrap, and React",
+    "advancedDesc": "- Advanced: full-stack projects combining Frontend and Backend technologies",
+    "filters": {
+      "todos": "All",
+      "básico": "Basic",
+      "intermedio": "Intermediate",
+      "avanzado": "Advanced"
+    },
+    "viewDetails": "View Details",
+    "github": "GitHub",
+    "liveDemo": "Live Demo",
+    "closeModal": "Close modal",
+    "projectDescription": "Project Description",
+    "githubCode": "GitHub Code",
+    "viewLiveDemo": "View Live Demo",
+    "projects": {
+      "1": {
+        "title": "Mexico Inflation",
+        "descripcion": "Array methods, functions, conditionals, algorithms, connecting HTML with JavaScript",
+        "date": "Jun 2022"
+      },
+      "2": {
+        "title": "Batatabit Clone",
+        "descripcion": "Reusable CSS styles, Lighthouse auditing, and media queries for mobile-first responsive views",
+        "date": "May 2022"
+      },
+      "3": {
+        "title": "Super Mario",
+        "descripcion": "Video game built with HTML, CSS, JavaScript, and Phaser.js",
+        "date": "Feb 2026"
+      },
+      "4": {
+        "title": "Pokedex",
+        "descripcion": "Pokémon API consumption, Bootstrap styling, and DOM manipulation",
+        "date": "Aug 2022"
+      },
+      "6": {
+        "title": "ToDos V1",
+        "descripcion": "Component architecture, state management with React Hooks, and user interaction events",
+        "date": "Jul 2022"
+      },
+      "7": {
+        "title": "ToDos V2",
+        "descripcion": "Component communication, React events, state, local storage, custom hooks, loading skeletons, useContext, and portals",
+        "date": "Oct 2023"
+      },
+      "8": {
+        "title": "MarketTracker",
+        "descripcion": "Stock market tracking app built with React, consuming a finance API for real-time data",
+        "date": "May 2026"
+      },
+      "10": {
+        "title": "ERP Demo",
+        "descripcion": "Client-side CRUD with React, consuming a RESTful API built with Python (Django) and SQLite database",
+        "date": "Jan 2026"
+      },
+      "11": {
+        "title": "FileHub",
+        "descripcion": "Real-time stock market data web platform with interactive charts, built with PHP, Python, and MySQL",
+        "date": "Jun 2026"
+      },
+      "12": {
+        "title": "Under Construction",
+        "descripcion": "........",
+        "date": "#"
+      }
+    }
+  },
+  "contact": {
+    "title": "📨 Let's Talk",
+    "subtitle": "Have a project in mind or a proposal? Fill out the form to send me a direct WhatsApp message.",
+    "infoTitle": "Contact Information",
+    "infoDesc": "You can fill out the form on the right or reach out directly via email or WhatsApp.",
+    "emailLabel": "Email",
+    "whatsappLabel": "WhatsApp",
+    "location": "Puebla, Mexico. Available for remote work.",
+    "honeypotLabel": "Do not fill if you are human",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "e.g. John Doe",
+    "emailFieldLabel": "Email Address",
+    "emailPlaceholder": "you@email.com",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Hi Misael, I'd like to talk to you about...",
+    "successMsg": "Message ready! The WhatsApp conversation has been opened.",
+    "waitMsg": "Wait {{seconds}}s to resend",
+    "sendBtn": "Send via WhatsApp",
+    "whatsappGreeting": "Hi Misael, I'm reaching out from your web portfolio:",
+    "whatsappName": "Name",
+    "whatsappEmail": "Email",
+    "whatsappMessage": "Message",
+    "errors": {
+      "nameRequired": "Name is required.",
+      "nameMin": "Name must be at least {{min}} characters.",
+      "nameMax": "Name cannot exceed {{max}} characters.",
+      "nameInvalid": "Name can only contain letters and spaces.",
+      "emailRequired": "Email address is required.",
+      "emailMax": "Email cannot exceed {{max}} characters.",
+      "emailInvalid": "Please enter a valid email address.",
+      "messageRequired": "Message is required.",
+      "messageMin": "Message must be at least {{min}} characters.",
+      "messageMax": "Message cannot exceed {{max}} characters."
+    }
+  }
+}

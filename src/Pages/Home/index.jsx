@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import Layout from "../../Components/Layout";
 import SEO from "../../Components/SEO";
 import HeroSection from "../../Components/Home/HeroSection.jsx";
@@ -11,12 +12,14 @@ import ContactSection from "../../Components/Home/ContactSection.jsx";
 import "./index.css";
 
 function Home() {
+  const { t } = useTranslation();
+
   return (
     <>
       <SEO 
-        title="Inicio"
-        description="Desarrollador Full Stack especializado en React, Laravel, PHP, Docker y tecnologías web modernas. Explora mi portafolio de proyectos y experiencia profesional."
-        keywords="desarrollador web, full stack developer, react, laravel, php, javascript, docker, mysql, tailwind css, desarrollo web méxico"
+        title={t("seo.title")}
+        description={t("seo.description")}
+        keywords={t("seo.keywords")}
         url="https://misael-gomez.dev"
         type="website"
       />

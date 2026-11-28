@@ -1,13 +1,23 @@
-import { FaLinkedin, FaSun, FaMoon } from "react-icons/fa";
+import { FaLinkedin, FaSun, FaMoon, FaGlobe } from "react-icons/fa";
 import { ImGithub } from "react-icons/im";
 import { TfiTwitterAlt } from "react-icons/tfi";
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useTheme } from "../../context/ThemeContext";
 import "./index.css";
 
 function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
   const { theme, toggleTheme } = useTheme();
+  const { t, i18n } = useTranslation();
+
+  const currentLang = (i18n.resolvedLanguage || i18n.language || "es").startsWith("en")
+    ? "en"
+    : "es";
+
+  const toggleLanguage = () => {
+    i18n.changeLanguage(currentLang === "es" ? "en" : "es");
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,12 +42,12 @@ function Navbar() {
   }, []);
 
   const navItems = [
-    { id: "home", label: "Inicio" },
-    { id: "experience", label: "Experiencia" },
-    { id: "education", label: "Educación" },
-    { id: "what-do", label: "Habilidades" },
-    { id: "portfolio", label: "Portafolio" },
-    { id: "contact", label: "Contacto" },
+    { id: "home", label: t("nav.home") },
+    { id: "experience", label: t("nav.experience") },
+    { id: "education", label: t("nav.education") },
+    { id: "what-do", label: t("nav.skills") },
+    { id: "portfolio", label: t("nav.portfolio") },
+    { id: "contact", label: t("nav.contact") },
   ];
 
   return (
@@ -63,12 +73,23 @@ function Navbar() {
         ))}
       </ul>
 
-      <div className="flex space-x-4 items-center">
+      <div className="flex space-x-2 sm:space-x-4 items-center">
+        {/* Language Toggle Button */}
+        <button
+          onClick={toggleLanguage}
+          className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300 px-2.5 py-1.5 rounded-full border border-slate-200 dark:border-white/10 hover:border-cyan-500/40 hover:bg-slate-100 dark:hover:bg-white/5"
+          aria-label={t("nav.toggleLanguage")}
+          title={t("nav.toggleLanguage")}
+        >
+          <FaGlobe className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
+          <span>{currentLang === "es" ? "EN" : "ES"}</span>
+        </button>
+
         {/* Theme Toggle Button */}
         <button
           onClick={toggleTheme}
           className="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/5"
-          aria-label="Alternar Tema"
+          aria-label={t("nav.toggleTheme")}
         >
           {theme === 'dark' ? <FaSun className="w-5 h-5" /> : <FaMoon className="w-5 h-5" />}
         </button>
@@ -79,7 +100,7 @@ function Navbar() {
           href="https://www.linkedin.com/in/misael-g%C3%B3mez-cuautle-5976491b9/"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Visita mi LinkedIn"
+          aria-label={t("nav.linkedinAria")}
           className="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/5"
         >
           <FaLinkedin className="w-5 h-5" />
@@ -88,7 +109,7 @@ function Navbar() {
           href="https://x.com/MisaelG51069440"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Visita mi Twitter"
+          aria-label={t("nav.twitterAria")}
           className="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/5"
         >
           <TfiTwitterAlt className="w-5 h-5" />
@@ -97,7 +118,7 @@ function Navbar() {
           href="https://github.com/Misael-GC"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Visita mi GitHub"
+          aria-label={t("nav.githubAria")}
           className="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/5"
         >
           <ImGithub className="w-5 h-5" />

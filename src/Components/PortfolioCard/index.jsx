@@ -1,11 +1,12 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
+import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
 import { dataPortfolioFilter } from "../data/data";
 import { FaGithub, FaExternalLinkAlt, FaTimes } from "react-icons/fa";
 import './index.css';
 
-const Card = ({ title, image, urlGithub, urlDemo, descripcion, date, onOpenDetail }) => {
+const Card = ({ title, image, urlGithub, urlDemo, descripcion, date, onOpenDetail, viewDetailsLabel, githubLabel, liveDemoLabel }) => {
     return (
         <div className="group relative bg-slate-900/40 dark:bg-slate-900/40 bg-white border border-slate-200 dark:border-white/5 rounded-xl text-left text-slate-800 dark:text-white overflow-hidden transition-all duration-300 hover:border-cyan-500/30 dark:hover:border-cyan-500/30 hover:shadow-[0_0_25px_rgba(0,216,255,0.15)] flex flex-col h-full shadow-sm">
             <div className="relative overflow-hidden aspect-video cursor-pointer" onClick={onOpenDetail}>
@@ -21,7 +22,7 @@ const Card = ({ title, image, urlGithub, urlDemo, descripcion, date, onOpenDetai
                 </div>
                 {/* Overlay on hover showing "Ver Detalles" */}
                 <div className="absolute inset-0 bg-cyan-950/40 backdrop-blur-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <span className="bg-slate-950/85 text-white font-semibold text-xs py-2 px-4 rounded-full tracking-wider uppercase border border-white/10">Ver Detalles</span>
+                    <span className="bg-slate-950/85 text-white font-semibold text-xs py-2 px-4 rounded-full tracking-wider uppercase border border-white/10">{viewDetailsLabel}</span>
                 </div>
             </div>
             
@@ -38,7 +39,7 @@ const Card = ({ title, image, urlGithub, urlDemo, descripcion, date, onOpenDetai
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        <FaGithub /> GitHub
+                        <FaGithub /> {githubLabel}
                     </a>
                     <a
                         className="flex-1 text-center bg-cyan-500 hover:bg-cyan-600 dark:bg-cyan-600 dark:hover:bg-cyan-500 text-white font-semibold text-xs py-2 px-3 rounded-lg shadow-lg shadow-cyan-600/10 hover:shadow-cyan-600/20 transition-all duration-300 flex items-center justify-center gap-1.5"
@@ -46,7 +47,7 @@ const Card = ({ title, image, urlGithub, urlDemo, descripcion, date, onOpenDetai
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        <FaExternalLinkAlt className="text-[10px]" /> Demo Live
+                        <FaExternalLinkAlt className="text-[10px]" /> {liveDemoLabel}
                     </a>
                 </div>
             </div>
@@ -61,27 +62,44 @@ Card.propTypes = {
     urlDemo: PropTypes.string.isRequired,
     descripcion: PropTypes.string.isRequired,
     date: PropTypes.string.isRequired,
-    onOpenDetail: PropTypes.func.isRequired
+    onOpenDetail: PropTypes.func.isRequired,
+    viewDetailsLabel: PropTypes.string.isRequired,
+    githubLabel: PropTypes.string.isRequired,
+    liveDemoLabel: PropTypes.string.isRequired
 };
 
 const PortfolioCard = () => {
     const [filter, setFilter] = useState('todos');
-    const [selectedProject, setSelectedProject] = useState(null);
+    const [selectedProjectId, setSelectedProjectId] = useState(null);
+    const { t } = useTranslation();
+
+    const localizeProject = (project) => ({
+        ...project,
+        title: t(`portfolio.projects.${project.id}.title`, project.title),
+        descripcion: t(`portfolio.projects.${project.id}.descripcion`, project.descripcion),
+        date: t(`portfolio.projects.${project.id}.date`, project.date),
+    });
+
+    const allProjects = [
+        ...dataPortfolioFilter.básico,
+        ...dataPortfolioFilter.intermedio,
+        ...dataPortfolioFilter.avanzado
+    ].map(localizeProject);
+
+    const selectedProject = selectedProjectId
+        ? allProjects.find((p) => p.id === selectedProjectId) || null
+        : null;
 
     const getFilteredProjects = () => {
         switch (filter) {
             case 'básico':
-                return dataPortfolioFilter.básico;
+                return dataPortfolioFilter.básico.map(localizeProject);
             case 'intermedio':
-                return dataPortfolioFilter.intermedio;
+                return dataPortfolioFilter.intermedio.map(localizeProject);
             case 'avanzado':
-                return dataPortfolioFilter.avanzado;
+                return dataPortfolioFilter.avanzado.map(localizeProject);
             default:
-                return [
-                    ...dataPortfolioFilter.básico,
-                    ...dataPortfolioFilter.intermedio,
-                    ...dataPortfolioFilter.avanzado
-                ];
+                return allProjects;
         }
     };
 
@@ -100,7 +118,7 @@ const PortfolioCard = () => {
                         }`}
                         onClick={() => setFilter(cat)}
                     >
-                        {cat === 'todos' ? 'Todos' : cat === 'básico' ? 'Básicos' : cat === 'intermedio' ? 'Intermedios' : 'Avanzados'}
+                        {t(`portfolio.filters.${cat}`)}
                     </button>
                 ))}
             </div>
@@ -109,8 +127,11 @@ const PortfolioCard = () => {
                 {filteredProjects.map(project => (
                     <Card 
                       key={project.id} 
-                      {...project} 
-                      onOpenDetail={() => setSelectedProject(project)}
+                      {...project}
+                      viewDetailsLabel={t("portfolio.viewDetails")}
+                      githubLabel={t("portfolio.github")}
+                      liveDemoLabel={t("portfolio.liveDemo")}
+                      onOpenDetail={() => setSelectedProjectId(project.id)}
                     />
                 ))}
             </div>
@@ -123,7 +144,7 @@ const PortfolioCard = () => {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
-                      onClick={() => setSelectedProject(null)}
+                      onClick={() => setSelectedProjectId(null)}
                     >
                         <motion.div 
                           className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl relative text-slate-800 dark:text-white"
@@ -136,8 +157,8 @@ const PortfolioCard = () => {
                             {/* Close button */}
                             <button 
                               className="absolute top-4 right-4 p-2 rounded-full bg-slate-100 dark:bg-slate-950/80 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/5 transition-colors duration-300 z-10"
-                              onClick={() => setSelectedProject(null)}
-                              aria-label="Cerrar modal"
+                              onClick={() => setSelectedProjectId(null)}
+                              aria-label={t("portfolio.closeModal")}
                             >
                                 <FaTimes className="w-4 h-4" />
                             </button>
@@ -161,7 +182,7 @@ const PortfolioCard = () => {
 
                             <div className="p-6 sm:p-8">
                                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-450 dark:text-slate-500 mb-2">
-                                    Descripción del Proyecto
+                                    {t("portfolio.projectDescription")}
                                 </h3>
                                 <p className="text-slate-600 dark:text-slate-300 text-base leading-relaxed mb-6">
                                     {selectedProject.descripcion}
@@ -174,7 +195,7 @@ const PortfolioCard = () => {
                                         rel="noopener noreferrer"
                                         className="flex-1 flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-950 hover:bg-slate-200 dark:hover:bg-slate-950/60 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white font-semibold text-sm py-3 px-4 rounded-xl border border-slate-200 dark:border-white/10 transition-all duration-300"
                                     >
-                                        <FaGithub /> Código en GitHub
+                                        <FaGithub /> {t("portfolio.githubCode")}
                                     </a>
                                     <a
                                         href={selectedProject.urlDemo}
@@ -182,7 +203,7 @@ const PortfolioCard = () => {
                                         rel="noopener noreferrer"
                                         className="flex-1 flex items-center justify-center gap-2 bg-cyan-500 hover:bg-cyan-600 dark:bg-cyan-600 dark:hover:bg-cyan-500 text-white font-semibold text-sm py-3 px-4 rounded-xl shadow-lg shadow-cyan-500/10 dark:shadow-cyan-600/10 hover:shadow-cyan-500/20 dark:hover:shadow-cyan-600/20 transition-all duration-300"
                                     >
-                                        <FaExternalLinkAlt className="text-xs" /> Ver Demo en Vivo
+                                        <FaExternalLinkAlt className="text-xs" /> {t("portfolio.viewLiveDemo")}
                                     </a>
                                 </div>
                             </div>

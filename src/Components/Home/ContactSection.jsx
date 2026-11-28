@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import Section from "../shared/Section";
 import { FaWhatsapp, FaEnvelope, FaUser, FaClock, FaCheckCircle } from "react-icons/fa";
 
@@ -31,6 +32,7 @@ const sanitizeText = (str) => {
 };
 
 const ContactSection = () => {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -74,31 +76,31 @@ const ContactSection = () => {
 
     // 2. Validación de Nombre
     if (!cleanName) {
-      newErrors.name = "El nombre es obligatorio.";
+      newErrors.name = t("contact.errors.nameRequired");
     } else if (cleanName.length < LIMITS.NAME_MIN) {
-      newErrors.name = `El nombre debe tener al menos ${LIMITS.NAME_MIN} caracteres.`;
+      newErrors.name = t("contact.errors.nameMin", { min: LIMITS.NAME_MIN });
     } else if (cleanName.length > LIMITS.NAME_MAX) {
-      newErrors.name = `El nombre no puede superar los ${LIMITS.NAME_MAX} caracteres.`;
+      newErrors.name = t("contact.errors.nameMax", { max: LIMITS.NAME_MAX });
     } else if (!REGEX.NAME.test(cleanName)) {
-      newErrors.name = "El nombre solo puede contener letras y espacios.";
+      newErrors.name = t("contact.errors.nameInvalid");
     }
 
     // 3. Validación de Correo
     if (!cleanEmail) {
-      newErrors.email = "El correo electrónico es obligatorio.";
+      newErrors.email = t("contact.errors.emailRequired");
     } else if (cleanEmail.length > LIMITS.EMAIL_MAX) {
-      newErrors.email = `El correo no puede exceder ${LIMITS.EMAIL_MAX} caracteres.`;
+      newErrors.email = t("contact.errors.emailMax", { max: LIMITS.EMAIL_MAX });
     } else if (!REGEX.EMAIL.test(cleanEmail)) {
-      newErrors.email = "Por favor, introduce un correo electrónico válido.";
+      newErrors.email = t("contact.errors.emailInvalid");
     }
 
     // 4. Validación de Mensaje
     if (!cleanMessage) {
-      newErrors.message = "El mensaje es obligatorio.";
+      newErrors.message = t("contact.errors.messageRequired");
     } else if (cleanMessage.length < LIMITS.MESSAGE_MIN) {
-      newErrors.message = `El mensaje debe contener al menos ${LIMITS.MESSAGE_MIN} caracteres.`;
+      newErrors.message = t("contact.errors.messageMin", { min: LIMITS.MESSAGE_MIN });
     } else if (cleanMessage.length > LIMITS.MESSAGE_MAX) {
-      newErrors.message = `El mensaje no puede exceder ${LIMITS.MESSAGE_MAX} caracteres.`;
+      newErrors.message = t("contact.errors.messageMax", { max: LIMITS.MESSAGE_MAX });
     }
 
     return newErrors;
@@ -131,7 +133,7 @@ const ContactSection = () => {
     const sanitizedMessage = sanitizeText(formData.message).slice(0, LIMITS.MESSAGE_MAX);
 
     // Compilar el mensaje de WhatsApp limpio
-    const messageText = `Hola Misael, me contacto contigo desde tu portafolio web:\n\n👤 *Nombre:* ${sanitizedName}\n✉️ *Correo:* ${sanitizedEmail}\n💬 *Mensaje:* ${sanitizedMessage}`;
+    const messageText = `${t("contact.whatsappGreeting")}\n\n👤 *${t("contact.whatsappName")}:* ${sanitizedName}\n✉️ *${t("contact.whatsappEmail")}:* ${sanitizedEmail}\n💬 *${t("contact.whatsappMessage")}:* ${sanitizedMessage}`;
     
     // Abrir WhatsApp con codificación segura
     const whatsappUrl = `https://wa.me/522213061486?text=${encodeURIComponent(messageText)}`;
@@ -148,11 +150,11 @@ const ContactSection = () => {
       <div className="container mx-auto px-4 w-full max-w-4xl">
         <div className="text-center mb-16">
           <h2 className="text-slate-900 dark:text-slate-200 font-extrabold text-3xl md:text-4xl mb-4 tracking-tight">
-            📨 Hablemos
+            {t("contact.title")}
           </h2>
           <div className="w-12 h-1 bg-gradient-to-r from-cyan-500 to-sky-500 mx-auto mb-4 rounded-full"></div>
           <p className="text-slate-650 dark:text-slate-400 text-base md:text-lg max-w-xl mx-auto font-light">
-            ¿Tienes un proyecto en mente o alguna propuesta? Completa el formulario para enviarme un mensaje directo a WhatsApp.
+            {t("contact.subtitle")}
           </p>
         </div>
 
@@ -160,9 +162,9 @@ const ContactSection = () => {
           {/* Info Side */}
           <div className="md:col-span-2 flex flex-col justify-between gap-8 text-slate-700 dark:text-slate-300">
             <div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">Información de Contacto</h3>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">{t("contact.infoTitle")}</h3>
               <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
-                Puedes rellenar el formulario a la derecha o contactarme directamente a través de mi correo o número de WhatsApp.
+                {t("contact.infoDesc")}
               </p>
 
               <div className="space-y-4">
@@ -171,7 +173,7 @@ const ContactSection = () => {
                     <FaEnvelope className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase">Email</p>
+                    <p className="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase">{t("contact.emailLabel")}</p>
                     <a href="mailto:misaelgomez00000@gmail.com" className="text-sm hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors font-medium">
                       misaelgomez00000@gmail.com
                     </a>
@@ -183,7 +185,7 @@ const ContactSection = () => {
                     <FaWhatsapp className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase">WhatsApp</p>
+                    <p className="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase">{t("contact.whatsappLabel")}</p>
                     <a href="https://wa.me/522213061486" target="_blank" rel="noopener noreferrer" className="text-sm hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors font-medium">
                       +52 (221) 306 1486
                     </a>
@@ -193,7 +195,7 @@ const ContactSection = () => {
             </div>
 
             <div className="text-xs text-slate-400 dark:text-slate-500 border-t border-slate-150 dark:border-white/5 pt-4">
-              Puebla, México. Disponible para trabajo remoto.
+              {t("contact.location")}
             </div>
           </div>
 
@@ -201,7 +203,7 @@ const ContactSection = () => {
           <form onSubmit={handleSubmit} className="md:col-span-3 space-y-5" noValidate>
             {/* Campo Honeypot invisible para engañar y frenar bots (Anti-Spam) */}
             <div className="hidden" aria-hidden="true">
-              <label htmlFor="website_url">No llenar si eres humano</label>
+              <label htmlFor="website_url">{t("contact.honeypotLabel")}</label>
               <input
                 type="text"
                 id="website_url"
@@ -217,7 +219,7 @@ const ContactSection = () => {
             <div>
               <div className="flex justify-between items-center mb-2">
                 <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Nombre Completo
+                  {t("contact.nameLabel")}
                 </label>
                 <span className="text-[10px] text-slate-400">
                   {formData.name.length}/{LIMITS.NAME_MAX}
@@ -235,7 +237,7 @@ const ContactSection = () => {
                   onChange={handleChange}
                   maxLength={LIMITS.NAME_MAX}
                   autoComplete="name"
-                  placeholder="Ej. Juan Pérez"
+                  placeholder={t("contact.namePlaceholder")}
                   className={`w-full pl-9 pr-4 py-3 bg-slate-50 dark:bg-slate-950/50 border ${
                     errors.name ? "border-red-500" : "border-slate-200 dark:border-white/10"
                   } rounded-xl text-sm focus:outline-none focus:border-cyan-500 text-slate-900 dark:text-white transition-colors duration-300`}
@@ -248,7 +250,7 @@ const ContactSection = () => {
             <div>
               <div className="flex justify-between items-center mb-2">
                 <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Correo Electrónico
+                  {t("contact.emailFieldLabel")}
                 </label>
                 <span className="text-[10px] text-slate-400">
                   {formData.email.length}/{LIMITS.EMAIL_MAX}
@@ -266,7 +268,7 @@ const ContactSection = () => {
                   onChange={handleChange}
                   maxLength={LIMITS.EMAIL_MAX}
                   autoComplete="email"
-                  placeholder="tu@correo.com"
+                  placeholder={t("contact.emailPlaceholder")}
                   className={`w-full pl-9 pr-4 py-3 bg-slate-50 dark:bg-slate-950/50 border ${
                     errors.email ? "border-red-500" : "border-slate-200 dark:border-white/10"
                   } rounded-xl text-sm focus:outline-none focus:border-cyan-500 text-slate-900 dark:text-white transition-colors duration-300`}
@@ -279,7 +281,7 @@ const ContactSection = () => {
             <div>
               <div className="flex justify-between items-center mb-2">
                 <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Mensaje
+                  {t("contact.messageLabel")}
                 </label>
                 <span className={`text-[10px] ${formData.message.length >= LIMITS.MESSAGE_MAX ? "text-amber-500 font-bold" : "text-slate-400"}`}>
                   {formData.message.length}/{LIMITS.MESSAGE_MAX}
@@ -291,7 +293,7 @@ const ContactSection = () => {
                 value={formData.message}
                 onChange={handleChange}
                 maxLength={LIMITS.MESSAGE_MAX}
-                placeholder="Hola Misael, me gustaría hablar contigo sobre..."
+                placeholder={t("contact.messagePlaceholder")}
                 rows="4"
                 className={`w-full px-4 py-3 bg-slate-50 dark:bg-slate-950/50 border ${
                   errors.message ? "border-red-500" : "border-slate-200 dark:border-white/10"
@@ -304,7 +306,7 @@ const ContactSection = () => {
             {submittedSuccess && (
               <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-medium">
                 <FaCheckCircle className="text-sm shrink-0" />
-                <span>¡Mensaje preparado! Se ha abierto la conversación en WhatsApp.</span>
+                <span>{t("contact.successMsg")}</span>
               </div>
             )}
 
@@ -320,11 +322,11 @@ const ContactSection = () => {
             >
               {cooldown > 0 ? (
                 <>
-                  <FaClock className="text-base animate-pulse" /> Espera {cooldown}s para reenviar
+                  <FaClock className="text-base animate-pulse" /> {t("contact.waitMsg", { seconds: cooldown })}
                 </>
               ) : (
                 <>
-                  <FaWhatsapp className="text-lg" /> Enviar a WhatsApp
+                  <FaWhatsapp className="text-lg" /> {t("contact.sendBtn")}
                 </>
               )}
             </button>
