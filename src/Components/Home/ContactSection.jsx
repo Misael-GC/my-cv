@@ -160,7 +160,7 @@ const ContactSection = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 bg-white dark:bg-slate-900/40 backdrop-blur-md border border-slate-200 dark:border-white/5 rounded-2xl p-6 md:p-10 shadow-xl shadow-slate-100 dark:shadow-none">
           {/* Info Side */}
-          <div className="md:col-span-2 flex flex-col justify-between gap-8 text-slate-700 dark:text-slate-300">
+          <div className="md:col-span-2 min-w-0 flex flex-col justify-between gap-8 text-slate-700 dark:text-slate-300">
             <div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">{t("contact.infoTitle")}</h3>
               <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
@@ -168,25 +168,28 @@ const ContactSection = () => {
               </p>
 
               <div className="space-y-4">
-                <div className="flex items-center gap-3.5">
-                  <div className="text-cyan-600 dark:text-cyan-400 p-3 bg-cyan-100 dark:bg-cyan-950/30 rounded-lg">
+                <div className="flex items-start gap-3.5">
+                  <div className="shrink-0 text-cyan-600 dark:text-cyan-400 p-3 bg-cyan-100 dark:bg-cyan-950/30 rounded-lg">
                     <FaEnvelope className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase">{t("contact.emailLabel")}</p>
-                    <a href="mailto:misaelgomez00000@gmail.com" className="text-sm hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors font-medium">
+                    <a
+                      href="mailto:misaelgomez00000@gmail.com"
+                      className="block text-sm hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors font-medium break-all"
+                    >
                       misaelgomez00000@gmail.com
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3.5">
-                  <div className="text-cyan-600 dark:text-cyan-400 p-3 bg-cyan-100 dark:bg-cyan-950/30 rounded-lg">
+                <div className="flex items-start gap-3.5">
+                  <div className="shrink-0 text-cyan-600 dark:text-cyan-400 p-3 bg-cyan-100 dark:bg-cyan-950/30 rounded-lg">
                     <FaWhatsapp className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase">{t("contact.whatsappLabel")}</p>
-                    <a href="https://wa.me/522213061486" target="_blank" rel="noopener noreferrer" className="text-sm hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors font-medium">
+                    <a href="https://wa.me/522213061486" target="_blank" rel="noopener noreferrer" className="block text-sm hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors font-medium">
                       +52 (221) 306 1486
                     </a>
                   </div>
