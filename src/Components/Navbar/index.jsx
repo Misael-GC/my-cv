@@ -51,17 +51,20 @@ function Navbar() {
   ];
 
   return (
-    <nav className="flex bg-white/80 dark:bg-slate-950/60 backdrop-blur-xl border-b border-slate-200 dark:border-white/5 text-slate-800 dark:text-white py-4 px-6 md:px-12 justify-between items-center fixed z-50 w-full top-0 transition-all duration-300">
-      <div className="text-lg font-black tracking-[0.2em] text-slate-900 dark:text-white hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300">
+    <nav className="flex bg-white/80 dark:bg-slate-950/60 backdrop-blur-xl border-b border-slate-200 dark:border-white/5 text-slate-800 dark:text-white py-3.5 px-4 sm:px-6 xl:px-12 justify-between items-center gap-3 lg:gap-6 fixed z-50 w-full top-0 transition-all duration-300">
+      <a
+        href="#home"
+        className="shrink-0 text-lg font-black tracking-[0.2em] text-slate-900 dark:text-white hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300"
+      >
         MGC
-      </div>
+      </a>
 
-      <ul className="hidden md:flex space-x-8">
+      <ul className="hidden lg:flex items-center gap-5 xl:gap-8">
         {navItems.map((item) => (
-          <li key={item.id}>
+          <li key={item.id} className="shrink-0">
             <a
               href={`#${item.id}`}
-              className={`text-sm tracking-wide transition-all duration-300 hover:text-cyan-600 dark:hover:text-cyan-400 ${
+              className={`whitespace-nowrap text-sm tracking-wide transition-all duration-300 hover:text-cyan-600 dark:hover:text-cyan-400 ${
                 activeSection === item.id
                   ? "text-cyan-600 dark:text-cyan-400 font-semibold"
                   : "text-slate-600 dark:text-slate-300"
@@ -73,11 +76,11 @@ function Navbar() {
         ))}
       </ul>
 
-      <div className="flex space-x-2 sm:space-x-4 items-center">
+      <div className="flex items-center gap-1 sm:gap-2 xl:gap-3 shrink-0">
         {/* Language Toggle Button */}
         <button
           onClick={toggleLanguage}
-          className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300 px-2.5 py-1.5 rounded-full border border-slate-200 dark:border-white/10 hover:border-cyan-500/40 hover:bg-slate-100 dark:hover:bg-white/5"
+          className="shrink-0 whitespace-nowrap flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300 px-2.5 py-1.5 rounded-full border border-slate-200 dark:border-white/10 hover:border-cyan-500/40 hover:bg-slate-100 dark:hover:bg-white/5"
           aria-label={t("nav.toggleLanguage")}
           title={t("nav.toggleLanguage")}
         >
@@ -88,20 +91,20 @@ function Navbar() {
         {/* Theme Toggle Button */}
         <button
           onClick={toggleTheme}
-          className="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/5"
+          className="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300 p-1.5 sm:p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/5"
           aria-label={t("nav.toggleTheme")}
         >
           {theme === 'dark' ? <FaSun className="w-5 h-5" /> : <FaMoon className="w-5 h-5" />}
         </button>
 
-        <span className="w-px h-5 bg-slate-200 dark:bg-white/10 hidden sm:inline-block"></span>
+        <span className="w-px h-5 bg-slate-200 dark:bg-white/10 hidden sm:inline-block mx-0.5"></span>
 
         <a
           href="https://www.linkedin.com/in/misael-g%C3%B3mez-cuautle-5976491b9/"
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t("nav.linkedinAria")}
-          className="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/5"
+          className="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300 p-1.5 sm:p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/5"
         >
           <FaLinkedin className="w-5 h-5" />
         </a>
@@ -110,7 +113,7 @@ function Navbar() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t("nav.twitterAria")}
-          className="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/5"
+          className="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300 p-1.5 sm:p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/5"
         >
           <TfiTwitterAlt className="w-5 h-5" />
         </a>
@@ -119,7 +122,7 @@ function Navbar() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t("nav.githubAria")}
-          className="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/5"
+          className="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300 p-1.5 sm:p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/5"
         >
           <ImGithub className="w-5 h-5" />
         </a>
